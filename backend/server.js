@@ -23,7 +23,6 @@ connection.connect((err) => {
   }
   console.log('✅ Conectado a MySQL exitosamente.');
 
-  // Initialize DB and Table
   connection.query(`CREATE DATABASE IF NOT EXISTS agencia`, (err) => {
     if (err) throw err;
     console.log('✅ Base de datos "agencia" lista.');
@@ -62,23 +61,44 @@ const pool = mysql.createPool({
   queueLimit: 0
 });
 
+// Endpoint to list clients
+app.get('/api/clientes', (req, res) => {
+  pool.query('SELECT * FROM clientes ORDER BY id ASC', (err, results) => {
+    if (err) {
+      return res.status(500).json({ error: 'Error al consultar los clientes' });
+    }
+    res.json(results);
+  });
+});
+
 // Endpoint to save client
 app.post('/api/clientes', (req, res) => {
   const { nombre, apellido, cedula, email, telefono, sexo, direccion, fechaNacimiento } = req.body;
-  
+
   const query = `INSERT INTO clientes (nombre, apellido, cedula, email, telefono, sexo, direccion, fecha_nacimiento) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`;
-  
+
   pool.query(query, [nombre, apellido, cedula, email, telefono, sexo, direccion, fechaNacimiento], (err, results) => {
     if (err) {
       console.error('Error insertando cliente:', err);
       return res.status(500).json({ error: 'Error al guardar el cliente en la base de datos' });
     }
-    
+
     res.status(201).json({
       exito: true,
       mensaje: 'El cliente fue guardado correctamente en MySQL.',
       idCliente: results.insertId
     });
+  });
+});
+
+// Endpoint to delete client
+app.delete('/api/clientes/:id', (req, res) => {
+  const { id } = req.params;
+  pool.query('DELETE FROM clientes WHERE id = ?', [id], (err) => {
+    if (err) {
+      return res.status(500).json({ error: 'Error al eliminar el cliente' });
+    }
+    res.json({ exito: true, mensaje: 'Cliente eliminado.' });
   });
 });
 

@@ -1,27 +1,63 @@
-# LoginApp
+# LoginApp — Proyecto Final Plataformas de Desarrollo
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Aplicación full-stack con **Angular 17** y **Node.js / Express / MySQL** (`agencia` / `clientes`), extendida con navegación por pestañas sin recarga, tabla dinámica con 5+ registros iniciales, validaciones por campo, buscador/filtro, ordenamiento por columnas y edición/eliminación de registros.
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Análisis inicial
 
-## Code scaffolding
+* **¿Qué hace el proyecto?**
+  Permite iniciar sesión mediante validación contra un servicio de clientes y administrar el registro de clientes para la agencia. En su estado base contaba con el componente de login (`/login`) y el formulario de registro de cliente (`/cliente`) conectado por `HttpClient` a un servidor Express en `http://localhost:3000/api/clientes`.
+* **Tecnologías que usa:**
+  * **Frontend:** Angular 17.3 (componentes standalone, enrutamiento con `RouterOutlet`, `ReactiveFormsModule` / `FormsModule`, `HttpClient`), TypeScript 5.4, HTML5 y CSS3.
+  * **Backend:** Node.js, Express 5, `cors` y `mysql2` con base de datos `agencia` y tabla `clientes`.
+* **Estructura de carpetas:**
+  ```text
+  ├── backend/
+  │   ├── package.json
+  │   └── server.js              # API Express y conexión a MySQL (BD agencia, tabla clientes)
+  ├── src/
+  │   ├── app/
+  │   │   ├── app.component.*    # Componente raíz con router-outlet
+  │   │   ├── app.config.ts      # Configuración de router y HttpClient
+  │   │   ├── app.routes.ts      # Rutas /login y /cliente
+  │   │   ├── cliente-form/      # Pestañas (Registros / Nuevo registro), tabla dinámica y formulario
+  │   │   └── login/             # Inicio de sesión
+  │   ├── index.html
+  │   └── styles.css
+  ├── angular.json
+  ├── package.json
+  └── README.md
+  ```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+---
 
-## Build
+## Cambios del proyecto final
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1. **Tabla dinámica de clientes (`Fase 2`):**
+   * Renderizada en `src/app/cliente-form/cliente-form.component.html` y `.ts` a partir de un arreglo tipado de objetos (`clientes`) con **5 registros iniciales** y **8 columnas** (`ID`, `Nombre completo`, `Cédula`, `Correo`, `Teléfono`, `Sexo`, `Fecha nac.`, `Acciones`).
+   * Estructura semántica con `<thead>` y `<tbody>`, estilos coherentes con el diseño *glassmorphism* de la aplicación y botón **Eliminar** por fila.
+2. **Navegación por pestañas y formulario con validaciones (`Fase 3`):**
+   * Pestañas **Registros** y **Nuevo registro** sin recargar la página, resaltando la pestaña activa.
+   * Formulario con **8 campos** y distintos tipos de entrada (`text`, `email`, `tel`, `select`, `date`, `checkbox`), validaciones obligatorias y de formato de correo con mensajes de error visibles **junto a cada campo**.
+   * Al guardar un registro válido, se añade a la tabla, se limpia el formulario, se muestra confirmación y se cambia automáticamente a la pestaña **Registros**.
+3. **Retos extra implementados:**
+   * **Buscador y filtro:** Búsqueda en tiempo real por nombre, cédula o correo y filtro por sexo.
+   * **Ordenamiento:** Clic en los encabezados de columna para ordenar ascendente o descendentemente.
+   * **Editar registro:** Botón **Editar** en cada fila que carga los datos en el formulario para actualizar el registro existente.
 
-## Running unit tests
+---
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Cómo probarlo
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+1. Instalar dependencias del frontend (y opcionalmente del backend si usarás MySQL):
+   ```bash
+   npm install
+   ```
+2. Ejecutar el servidor de desarrollo de Angular:
+   ```bash
+   ng serve
+   ```
+3. Abrir `http://localhost:4200/cliente` (o iniciar sesión desde `/login`).
+4. Probar la pestaña **Registros** (buscador, filtro, ordenamiento por columnas, editar y eliminar) y la pestaña **Nuevo registro** (validaciones de campos vacíos/correo inválido y guardado directo en la tabla).
+Rama de entrega: feature/tabla-formulario
