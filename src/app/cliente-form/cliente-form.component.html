@@ -1,16 +1,16 @@
 <main class="form-container">
   <div class="glass-panel">
     <nav class="tabs" aria-label="Secciones de clientes">
-      <button type="button" class="tab" [class.activa]="pestañaActiva === 'registros'" (click)="mostrarPestana('registros')">
+      <button type="button" class="tab" [class.activa]="pestanaActiva === 'registros'" (click)="mostrarPestana('registros')">
         Registros
       </button>
-      <button type="button" class="tab" [class.activa]="pestañaActiva === 'nuevo'" (click)="mostrarPestana('nuevo')">
+      <button type="button" class="tab" [class.activa]="pestanaActiva === 'nuevo'" (click)="mostrarPestana('nuevo')">
         Nuevo registro
       </button>
       <button type="button" class="logout-btn" (click)="onLogout()">Cerrar sesión</button>
     </nav>
 
-    <section class="panel" [class.oculto]="pestañaActiva !== 'registros'">
+    <section class="panel" [class.oculto]="pestanaActiva !== 'registros'">
       <div class="header table-header">
         <div>
           <h2>Registro de Clientes</h2>
@@ -65,7 +65,7 @@
       </div>
     </section>
 
-    <section class="panel" [class.oculto]="pestañaActiva !== 'nuevo'">
+    <section class="panel" [class.oculto]="pestanaActiva !== 'nuevo'">
       <div class="header">
         <h2>Nuevo registro</h2>
         <p>Complete los datos para guardar al cliente</p>

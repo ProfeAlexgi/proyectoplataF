@@ -28,7 +28,7 @@ export class ClienteFormComponent {
   private http = inject(HttpClient);
   isSubmitting = false;
   successMessage = false;
-  pestañaActiva = 'registros';
+  pestanaActiva = 'registros';
   buscador = '';
 
   readonly registrosIniciales: Cliente[] = [
@@ -57,7 +57,7 @@ export class ClienteFormComponent {
   }
 
   mostrarPestana(pestana: 'registros' | 'nuevo') {
-    this.pestañaActiva = pestana;
+    this.pestanaActiva = pestana;
   }
 
   cargarClientes() {
