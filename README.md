@@ -1,27 +1,65 @@
 # LoginApp
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Aplicacion Angular para iniciar sesion y administrar registros de clientes de una agencia.
 
-## Development server
+## Análisis inicial
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+### Que hace el proyecto
 
-## Code scaffolding
+- Presenta una pantalla de inicio de sesion.
+- Consulta usuarios desde una API de Postman Mock.
+- Permite navegar al registro de clientes.
+- Guarda clientes en una base de datos MySQL a traves de un backend Express.
+- Muestra y administra los clientes mediante una tabla dinamica.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+### Tecnologias
 
-## Build
+- Angular 17 y TypeScript.
+- HTML y CSS responsive.
+- Express 5 y Node.js.
+- MySQL mediante `mysql2`.
+- RxJS y Angular HttpClient.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Estructura principal
 
-## Running unit tests
+- `src/app/login/`: componente de inicio de sesion.
+- `src/app/cliente-form/`: pestañas de registros y formulario de clientes.
+- `src/app/app.routes.ts`: rutas de la aplicacion.
+- `src/app/app.config.ts`: configuracion de router y HttpClient.
+- `backend/server.js`: API REST y conexion con MySQL.
+- `backend/package.json`: dependencias del backend.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Ejecucion
 
-## Running end-to-end tests
+### Frontend
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+npm install
+npm start
+```
 
-## Further help
+Abrir `http://localhost:4200`.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+### Backend
+
+Se requiere MySQL activo. El backend utiliza por defecto `localhost`, usuario `root` y contraseña vacía, que es la configuración habitual de XAMPP.
+
+```powershell
+cd backend
+npm install
+
+# Para quien tenga contraseña en MySQL:
+$env:MYSQL_PASSWORD="tu_contraseña"
+node server.js
+```
+
+La API queda disponible en `http://localhost:3000`.
+
+## Cambios del proyecto final
+
+- Navegacion por pestañas sin recarga.
+- Tabla dinamica generada desde un arreglo y sincronizada con la API.
+- Al menos cinco columnas y una columna de acciones.
+- Eliminacion de registros.
+- Formulario con validaciones y mensajes junto a cada campo.
+- Conexion del nuevo registro con la tabla y mensaje de confirmacion.
