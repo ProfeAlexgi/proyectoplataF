@@ -80,6 +80,34 @@ app.post('/api/clientes', (req, res) => {
       idCliente: results.insertId
     });
   });
+
+  // List all clients
+  app.get('/api/clientes', (req, res) => {
+    pool.query(
+      'SELECT id, nombre, apellido, cedula, email, telefono, sexo, direccion, fecha_nacimiento AS fechaNacimiento, created_at AS createdAt FROM clientes ORDER BY id DESC',
+      (err, results) => {
+        if (err) {
+          console.error('Error consultando clientes:', err);
+          return res.status(500).json({ error: 'Error al consultar los clientes' });
+        }
+        res.json(results);
+      }
+    );
+  });
+
+  // Delete a client
+  app.delete('/api/clientes/:id', (req, res) => {
+    pool.query('DELETE FROM clientes WHERE id = ?', [req.params.id], (err, results) => {
+      if (err) {
+        console.error('Error eliminando cliente:', err);
+        return res.status(500).json({ error: 'Error al eliminar el cliente' });
+      }
+      if (results.affectedRows === 0) {
+        return res.status(404).json({ error: 'El cliente no existe' });
+      }
+      res.json({ exito: true, mensaje: 'Cliente eliminado correctamente.' });
+    });
+  });
 });
 
 const PORT = 3000;
