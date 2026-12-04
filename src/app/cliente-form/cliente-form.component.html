@@ -1,56 +1,130 @@
-<div class="form-container">
+<main class="form-container">
   <div class="glass-panel">
-    <div *ngIf="!successMessage" class="form-wrapper">
+    <nav class="tabs" aria-label="Secciones de clientes">
+      <button type="button" class="tab" [class.activa]="pestañaActiva === 'registros'" (click)="mostrarPestana('registros')">
+        Registros
+      </button>
+      <button type="button" class="tab" [class.activa]="pestañaActiva === 'nuevo'" (click)="mostrarPestana('nuevo')">
+        Nuevo registro
+      </button>
+      <button type="button" class="logout-btn" (click)="onLogout()">Cerrar sesión</button>
+    </nav>
+
+    <section class="panel" [class.oculto]="pestañaActiva !== 'registros'">
+      <div class="header table-header">
+        <div>
+          <h2>Registro de Clientes</h2>
+          <p>Clientes cargados desde la base de datos o datos iniciales</p>
+        </div>
+        <button type="button" class="submit-btn compact" (click)="mostrarPestana('nuevo')">+ Nuevo</button>
+      </div>
+
+      <div class="search-box">
+        <label for="buscador">Buscar cliente</label>
+        <input id="buscador" type="search" [(ngModel)]="buscador" placeholder="Nombre, cédula, correo..." />
+      </div>
+
+      <div class="success-message" *ngIf="successMessage">
+        Cliente guardado correctamente.
+      </div>
+
+      <div class="table-wrap">
+        <table id="tabla-datos">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Cédula</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Sexo</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cliente of clientesFiltrados">
+              <td>{{ cliente.id }}</td>
+              <td>{{ cliente.nombre }}</td>
+              <td>{{ cliente.apellido }}</td>
+              <td>{{ cliente.cedula }}</td>
+              <td>{{ cliente.email }}</td>
+              <td>{{ cliente.telefono }}</td>
+              <td>{{ cliente.sexo }}</td>
+              <td>{{ cliente.fechaNacimiento }}</td>
+              <td>
+                <button type="button" class="delete-btn" (click)="eliminarCliente(cliente)">Eliminar</button>
+              </td>
+            </tr>
+            <tr *ngIf="clientesFiltrados.length === 0">
+              <td colspan="9" class="empty-row">No hay registros que coincidan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" [class.oculto]="pestañaActiva !== 'nuevo'">
       <div class="header">
-        <h2>Registro de Cliente</h2>
+        <h2>Nuevo registro</h2>
         <p>Complete los datos para guardar al cliente</p>
       </div>
 
-      <form [formGroup]="clienteForm" (ngSubmit)="onSubmit()">
+      <form [formGroup]="clienteForm" (ngSubmit)="onSubmit()" novalidate>
         <div class="form-grid">
           <div class="input-group">
-            <label>Nombre</label>
-            <input type="text" formControlName="nombre" placeholder="Nombre" [class.invalid]="clienteForm.get('nombre')?.invalid && clienteForm.get('nombre')?.touched">
-          </div>
-          
-          <div class="input-group">
-            <label>Apellido</label>
-            <input type="text" formControlName="apellido" placeholder="Apellido" [class.invalid]="clienteForm.get('apellido')?.invalid && clienteForm.get('apellido')?.touched">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" formControlName="nombre" [class.invalid]="clienteForm.get('nombre')?.invalid && clienteForm.get('nombre')?.touched">
+            <span class="error-text" *ngIf="clienteForm.get('nombre')?.touched && clienteForm.get('nombre')?.invalid">El nombre es obligatorio.</span>
           </div>
 
           <div class="input-group">
-            <label>Cédula</label>
-            <input type="text" formControlName="cedula" placeholder="Documento" [class.invalid]="clienteForm.get('cedula')?.invalid && clienteForm.get('cedula')?.touched">
+            <label for="apellido">Apellido</label>
+            <input id="apellido" type="text" formControlName="apellido" [class.invalid]="clienteForm.get('apellido')?.invalid && clienteForm.get('apellido')?.touched">
+            <span class="error-text" *ngIf="clienteForm.get('apellido')?.touched && clienteForm.get('apellido')?.invalid">El apellido es obligatorio.</span>
           </div>
 
           <div class="input-group">
-            <label>Email</label>
-            <input type="email" formControlName="email" placeholder="correo@ejemplo.com" [class.invalid]="clienteForm.get('email')?.invalid && clienteForm.get('email')?.touched">
+            <label for="cedula">Cédula</label>
+            <input id="cedula" type="text" formControlName="cedula" [class.invalid]="clienteForm.get('cedula')?.invalid && clienteForm.get('cedula')?.touched">
+            <span class="error-text" *ngIf="clienteForm.get('cedula')?.touched && clienteForm.get('cedula')?.invalid">La cédula es obligatoria.</span>
           </div>
 
           <div class="input-group">
-            <label>Teléfono</label>
-            <input type="tel" formControlName="telefono" placeholder="Número" [class.invalid]="clienteForm.get('telefono')?.invalid && clienteForm.get('telefono')?.touched">
+            <label for="email">Correo electrónico</label>
+            <input id="email" type="email" formControlName="email" [class.invalid]="clienteForm.get('email')?.invalid && clienteForm.get('email')?.touched">
+            <span class="error-text" *ngIf="clienteForm.get('email')?.touched && clienteForm.get('email')?.errors?.['required']">El correo es obligatorio.</span>
+            <span class="error-text" *ngIf="clienteForm.get('email')?.touched && clienteForm.get('email')?.errors?.['email']">Ingrese un correo válido.</span>
           </div>
 
           <div class="input-group">
-            <label>Sexo</label>
-            <select formControlName="sexo" [class.invalid]="clienteForm.get('sexo')?.invalid && clienteForm.get('sexo')?.touched">
-              <option value="" disabled selected>Seleccione</option>
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" type="tel" formControlName="telefono" [class.invalid]="clienteForm.get('telefono')?.invalid && clienteForm.get('telefono')?.touched">
+            <span class="error-text" *ngIf="clienteForm.get('telefono')?.touched && clienteForm.get('telefono')?.invalid">El teléfono es obligatorio.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="sexo">Sexo</label>
+            <select id="sexo" formControlName="sexo" [class.invalid]="clienteForm.get('sexo')?.invalid && clienteForm.get('sexo')?.touched">
+              <option value="" disabled>Seleccione</option>
               <option value="M">Masculino</option>
               <option value="F">Femenino</option>
               <option value="O">Otro</option>
             </select>
+            <span class="error-text" *ngIf="clienteForm.get('sexo')?.touched && clienteForm.get('sexo')?.invalid">Seleccione una opción.</span>
           </div>
 
           <div class="input-group full-width">
-            <label>Dirección</label>
-            <input type="text" formControlName="direccion" placeholder="Dirección completa" [class.invalid]="clienteForm.get('direccion')?.invalid && clienteForm.get('direccion')?.touched">
+            <label for="direccion">Dirección</label>
+            <input id="direccion" type="text" formControlName="direccion" [class.invalid]="clienteForm.get('direccion')?.invalid && clienteForm.get('direccion')?.touched">
+            <span class="error-text" *ngIf="clienteForm.get('direccion')?.touched && clienteForm.get('direccion')?.invalid">La dirección es obligatoria.</span>
           </div>
 
           <div class="input-group">
-            <label>Fecha de Nacimiento</label>
-            <input type="date" formControlName="fechaNacimiento" [class.invalid]="clienteForm.get('fechaNacimiento')?.invalid && clienteForm.get('fechaNacimiento')?.touched">
+            <label for="fechaNacimiento">Fecha de nacimiento</label>
+            <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento" [class.invalid]="clienteForm.get('fechaNacimiento')?.invalid && clienteForm.get('fechaNacimiento')?.touched">
+            <span class="error-text" *ngIf="clienteForm.get('fechaNacimiento')?.touched && clienteForm.get('fechaNacimiento')?.invalid">Seleccione una fecha.</span>
           </div>
         </div>
 
@@ -59,20 +133,9 @@
             <span *ngIf="!isSubmitting">Guardar Cliente</span>
             <span *ngIf="isSubmitting" class="loader"></span>
           </button>
-          <button type="button" class="logout-btn" (click)="onLogout()">Volver</button>
+          <button type="button" class="logout-btn" (click)="mostrarPestana('registros')">Cancelar</button>
         </div>
       </form>
-    </div>
-
-    <div *ngIf="successMessage" class="success-wrapper">
-      <div class="success-icon">✓</div>
-      <h2>¡Cliente Guardado!</h2>
-      <p>Los datos se han registrado correctamente en MySQL.</p>
-      
-      <div class="actions">
-        <button class="submit-btn" (click)="onReset()">Registrar Otro Cliente</button>
-        <button class="logout-btn" (click)="onLogout()">Cerrar Sesión</button>
-      </div>
-    </div>
+    </section>
   </div>
-</div>
+</main>
