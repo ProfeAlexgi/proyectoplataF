@@ -9,7 +9,7 @@ app.use(express.json());
 const dbConfig = {
   host: 'localhost',
   user: 'root',
-  password: 'root'
+  password: process.env.MYSQL_PASSWORD || ''
 };
 
 const connection = mysql.createConnection(dbConfig);
@@ -79,11 +79,11 @@ app.post('/api/clientes', (req, res) => {
 
 app.get('/api/clientes', (req, res) => {
   pool.query(
-    'SELECT id, nombre, apellido, cedula, email, telefono, sexo, direccion, fecha_nacimiento AS fechaNacimiento, created_at AS createdAt FROM clientes ORDER BY id DESC',
+    'SELECT * FROM clientes',
     (err, results) => {
       if (err) {
         console.error('Error consultando clientes:', err);
-        return res.status(500).json({ error: 'Error al consultar los clientes' });
+        return res.status(500).json({ error: err.message });
       }
       res.json(results);
     }

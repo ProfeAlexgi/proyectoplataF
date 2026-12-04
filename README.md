@@ -42,7 +42,14 @@ Abrir `http://localhost:4200`.
 
 ### Backend
 
-Se requiere MySQL activo. Por defecto, el backend utiliza `localhost`, usuario `root` y contraseña `root`.
+Se requiere MySQL activo. El backend utiliza por defecto `localhost`, usuario `root` y contraseña vacía, que es la configuración habitual de XAMPP.
+
+Si MySQL tiene otra contraseña configurada, iniciarlo con:
+
+```bash
+$env:MYSQL_PASSWORD="tu_contraseña"
+node server.js
+```
 
 ```bash
 cd backend
