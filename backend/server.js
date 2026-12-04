@@ -53,6 +53,7 @@ connection.connect((err) => {
 const pool = mysql.createPool({
   ...dbConfig,
   database: 'agencia',
+  dateStrings: true,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
