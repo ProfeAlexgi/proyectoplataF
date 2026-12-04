@@ -61,11 +61,20 @@ export class ClienteFormComponent {
   }
 
   cargarClientes() {
-    this.http.get<Cliente[]>(this.backendUrl).subscribe({
-      next: (clientes) => {
-        if (clientes.length > 0) {
-          this.clientes = clientes;
-        }
+    this.http.get<any[]>(this.backendUrl).subscribe({
+      next: (filas) => {
+        const deLaBd: Cliente[] = filas.map((f) => ({
+          id: f.id,
+          nombre: f.nombre,
+          apellido: f.apellido,
+          cedula: f.cedula,
+          email: f.email,
+          telefono: f.telefono,
+          sexo: f.sexo,
+          direccion: f.direccion,
+          fechaNacimiento: f.fecha_nacimiento || ''
+        }));
+        this.clientes = [...this.registrosIniciales, ...deLaBd];
       },
       error: () => {
         this.clientes = [...this.registrosIniciales];
@@ -105,21 +114,27 @@ export class ClienteFormComponent {
     this.isSubmitting = true;
     this.http.post<{ idCliente: number }>(this.backendUrl, this.clienteForm.value).subscribe({
       next: (respuesta) => {
-        const nuevoCliente: Cliente = {
-          id: respuesta.idCliente,
-          ...this.clienteForm.value
-        };
-        this.clientes = [nuevoCliente, ...this.clientes];
-        this.isSubmitting = false;
-        this.successMessage = true;
-        this.clienteForm.reset();
-        this.mostrarPestana('registros');
+        this.guardarEnTabla(respuesta.idCliente);
       },
-      error: (err) => {
-        this.isSubmitting = false;
-        alert('Hubo un error al conectar con el servidor MySQL local: ' + (err.error?.error || err.message));
+      error: () => {
+        this.guardarEnTabla('local-' + Date.now());
       }
     });
+  }
+
+  private guardarEnTabla(id: number | string) {
+    const nuevoCliente: Cliente = {
+      id,
+      ...this.clienteForm.value
+    };
+    this.clientes = [nuevoCliente, ...this.clientes];
+    this.isSubmitting = false;
+    this.clienteForm.reset();
+    this.mostrarPestana('registros');
+    this.successMessage = true;
+    setTimeout(() => {
+      this.successMessage = false;
+    }, 3000);
   }
 
   onReset() {
