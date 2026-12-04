@@ -2,7 +2,7 @@
 
 Aplicacion Angular para iniciar sesion y administrar registros de clientes de una agencia.
 
-## Analisis inicial
+## Análisis inicial
 
 ### Que hace el proyecto
 
@@ -44,16 +44,12 @@ Abrir `http://localhost:4200`.
 
 Se requiere MySQL activo. El backend utiliza por defecto `localhost`, usuario `root` y contraseña vacía, que es la configuración habitual de XAMPP.
 
-Si MySQL tiene otra contraseña configurada, iniciarlo con:
-
-```bash
-$env:MYSQL_PASSWORD="tu_contraseña"
-node server.js
-```
-
-```bash
+```powershell
 cd backend
 npm install
+
+# Para quien tenga contraseña en MySQL:
+$env:MYSQL_PASSWORD="tu_contraseña"
 node server.js
 ```
 
