@@ -6,14 +6,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Database configuration
 const dbConfig = {
   host: 'localhost',
   user: 'root',
   password: 'root'
 };
 
-// Create a connection just to create the DB and table
 const connection = mysql.createConnection(dbConfig);
 
 connection.connect((err) => {
@@ -23,7 +21,6 @@ connection.connect((err) => {
   }
   console.log('✅ Conectado a MySQL exitosamente.');
 
-  // Initialize DB and Table
   connection.query(`CREATE DATABASE IF NOT EXISTS agencia`, (err) => {
     if (err) throw err;
     console.log('✅ Base de datos "agencia" lista.');
@@ -53,7 +50,6 @@ connection.connect((err) => {
   });
 });
 
-// Create Pool for API queries
 const pool = mysql.createPool({
   ...dbConfig,
   database: 'agencia',
@@ -62,7 +58,6 @@ const pool = mysql.createPool({
   queueLimit: 0
 });
 
-// Endpoint to save client
 app.post('/api/clientes', (req, res) => {
   const { nombre, apellido, cedula, email, telefono, sexo, direccion, fechaNacimiento } = req.body;
   
@@ -80,33 +75,31 @@ app.post('/api/clientes', (req, res) => {
       idCliente: results.insertId
     });
   });
+});
 
-  // List all clients
-  app.get('/api/clientes', (req, res) => {
-    pool.query(
-      'SELECT id, nombre, apellido, cedula, email, telefono, sexo, direccion, fecha_nacimiento AS fechaNacimiento, created_at AS createdAt FROM clientes ORDER BY id DESC',
-      (err, results) => {
-        if (err) {
-          console.error('Error consultando clientes:', err);
-          return res.status(500).json({ error: 'Error al consultar los clientes' });
-        }
-        res.json(results);
-      }
-    );
-  });
-
-  // Delete a client
-  app.delete('/api/clientes/:id', (req, res) => {
-    pool.query('DELETE FROM clientes WHERE id = ?', [req.params.id], (err, results) => {
+app.get('/api/clientes', (req, res) => {
+  pool.query(
+    'SELECT id, nombre, apellido, cedula, email, telefono, sexo, direccion, fecha_nacimiento AS fechaNacimiento, created_at AS createdAt FROM clientes ORDER BY id DESC',
+    (err, results) => {
       if (err) {
-        console.error('Error eliminando cliente:', err);
-        return res.status(500).json({ error: 'Error al eliminar el cliente' });
+        console.error('Error consultando clientes:', err);
+        return res.status(500).json({ error: 'Error al consultar los clientes' });
       }
-      if (results.affectedRows === 0) {
-        return res.status(404).json({ error: 'El cliente no existe' });
-      }
-      res.json({ exito: true, mensaje: 'Cliente eliminado correctamente.' });
-    });
+      res.json(results);
+    }
+  );
+});
+
+app.delete('/api/clientes/:id', (req, res) => {
+  pool.query('DELETE FROM clientes WHERE id = ?', [req.params.id], (err, results) => {
+    if (err) {
+      console.error('Error eliminando cliente:', err);
+      return res.status(500).json({ error: 'Error al eliminar el cliente' });
+    }
+    if (results.affectedRows === 0) {
+      return res.status(404).json({ error: 'El cliente no existe' });
+    }
+    res.json({ exito: true, mensaje: 'Cliente eliminado correctamente.' });
   });
 });
 

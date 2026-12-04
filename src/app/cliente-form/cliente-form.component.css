@@ -185,7 +185,7 @@ tbody tr:nth-child(even) {
 .input-group input, .input-group select {
   padding: 12px 15px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05); /* slightly more opaque to be readable */
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: white;
   font-size: 15px;
@@ -193,7 +193,6 @@ tbody tr:nth-child(even) {
   box-sizing: border-box;
 }
 
-/* Specific styling for select to display options better */
 .input-group select option {
   background-color: #3b4d6b;
   color: white;
