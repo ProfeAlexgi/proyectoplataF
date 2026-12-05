@@ -1,1 +1,40 @@
-<router-outlet />
+<div class="contenedor">
+  <h1>Registro de Usuarios</h1>
+  <div class="botones-pestañas">
+    <button (click)="cambiarPestana('registros')">Ver Registros</button>
+    <button (click)="cambiarPestana('nuevo')">Nuevo Registro</button>
+  </div>
+
+  <div *ngIf="pestanaActiva === 'registros'" class="tabla-contenedor">
+    <h2>Lista de Registros</h2>
+    <table>
+      <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+      </tr>
+      <tr *ngFor="let usuario of usuarios">
+        <td>{{ usuario.nombre }}</td>
+        <td>{{ usuario.correo }}</td>
+        <td>{{ usuario.telefono }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div *ngIf="pestanaActiva === 'nuevo'" class="form-contenedor">
+    <h2>Nuevo Registro</h2>
+    <p style="color:red; margin-bottom:10px;" *ngIf="mensajeError">{{ mensajeError }}</p>
+    <form (ngSubmit)="guardarUsuario()">
+      <label>Nombre:</label>
+      <input type="text" [(ngModel)]="nuevoNombre" name="nombre">
+
+      <label>Correo:</label>
+      <input type="email" [(ngModel)]="nuevoCorreo" name="correo">
+
+      <label>Teléfono:</label>
+      <input type="tel" [(ngModel)]="nuevoTelefono" name="telefono">
+
+      <button type="submit">Guardar</button>
+    </form>
+  </div>
+</div>
