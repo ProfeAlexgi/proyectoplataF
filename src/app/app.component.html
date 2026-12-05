@@ -1,44 +1,40 @@
 <div class="contenedor">
-<h1>Registro de Usuarios</h1>
-<div class="botones-pestañas">
+  <h1>Registro de Usuarios</h1>
+  <div class="botones-pestañas">
     <button (click)="cambiarPestana('registros')">Ver Registros</button>
     <button (click)="cambiarPestana('nuevo')">Nuevo Registro</button>
-</div>
+  </div>
 
   <div *ngIf="pestanaActiva === 'registros'" class="tabla-contenedor">
     <h2>Lista de Registros</h2>
     <table>
-    <tr>
+      <tr>
         <th>Nombre</th>
         <th>Correo</th>
         <th>Teléfono</th>
-    </tr>
-    <tr>
-        <td>María Pérez</td>
-        <td>maria arroba gmail.com</td>
-        <td>3101234567</td>
-    </tr>
-    <tr>
-        <td>Juan Gómez</td>
-        <td>juan arroba gmail.com</td>
-        <td>3109876543</td>
-    </tr>
+      </tr>
+      <tr *ngFor="let usuario of usuarios">
+        <td>{{ usuario.nombre }}</td>
+        <td>{{ usuario.correo }}</td>
+        <td>{{ usuario.telefono }}</td>
+      </tr>
     </table>
-</div>
+  </div>
 
   <div *ngIf="pestanaActiva === 'nuevo'" class="form-contenedor">
     <h2>Nuevo Registro</h2>
-    <form>
-    <label>Nombre:</label>
-    <input type="text" placeholder="Escribe tu nombre">
+    <p style="color:red; margin-bottom:10px;" *ngIf="mensajeError">{{ mensajeError }}</p>
+    <form (ngSubmit)="guardarUsuario()">
+      <label>Nombre:</label>
+      <input type="text" [(ngModel)]="nuevoNombre" name="nombre">
 
-    <label>Correo:</label>
-    <input type="email" placeholder="Escribe tu correo">
+      <label>Correo:</label>
+      <input type="email" [(ngModel)]="nuevoCorreo" name="correo">
 
-    <label>Teléfono:</label>
-    <input type="tel" placeholder="Escribe tu teléfono">
+      <label>Teléfono:</label>
+      <input type="tel" [(ngModel)]="nuevoTelefono" name="telefono">
 
-    <button type="submit">Guardar</button>
+      <button type="submit">Guardar</button>
     </form>
-</div>
+  </div>
 </div>
