@@ -1,1 +1,44 @@
-<router-outlet />
+<div class="contenedor">
+<h1>Registro de Usuarios</h1>
+<div class="botones-pestañas">
+    <button (click)="cambiarPestana('registros')">Ver Registros</button>
+    <button (click)="cambiarPestana('nuevo')">Nuevo Registro</button>
+</div>
+
+  <div *ngIf="pestanaActiva === 'registros'" class="tabla-contenedor">
+    <h2>Lista de Registros</h2>
+    <table>
+    <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+    </tr>
+    <tr>
+        <td>María Pérez</td>
+        <td>maria arroba gmail.com</td>
+        <td>3101234567</td>
+    </tr>
+    <tr>
+        <td>Juan Gómez</td>
+        <td>juan arroba gmail.com</td>
+        <td>3109876543</td>
+    </tr>
+    </table>
+</div>
+
+  <div *ngIf="pestanaActiva === 'nuevo'" class="form-contenedor">
+    <h2>Nuevo Registro</h2>
+    <form>
+    <label>Nombre:</label>
+    <input type="text" placeholder="Escribe tu nombre">
+
+    <label>Correo:</label>
+    <input type="email" placeholder="Escribe tu correo">
+
+    <label>Teléfono:</label>
+    <input type="tel" placeholder="Escribe tu teléfono">
+
+    <button type="submit">Guardar</button>
+    </form>
+</div>
+</div>

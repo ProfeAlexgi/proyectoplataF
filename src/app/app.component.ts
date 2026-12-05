@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  template: `<router-outlet></router-outlet>`,
-  styleUrl: './app.component.css'
+  imports: [NgIf],
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'login-app';
+  pestanaActiva: string = 'registros';
+
+  cambiarPestana(pestana: string) {
+    this.pestanaActiva = pestana;
+  }
 }
